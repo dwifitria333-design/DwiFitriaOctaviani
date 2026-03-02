@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Menu - Donuts Home Made</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fdf8f3;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-weight: 800; color: #5b3a29; text-decoration: none; font-size: 1.2rem; }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-home {
+            text-decoration: none;
+            color: #5b3a29;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-home:hover { color: #d2691e; }
+
+        .cart-icon {
+            position: relative;
+            color: #5b3a29;
+            font-size: 1.4rem;
+            text-decoration: none;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #d2691e;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* FILTER KATEGORI */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #5b3a29;
+            background: transparent;
+            color: #5b3a29;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #5b3a29;
+            color: white;
+        }
+
+        /* GRID KATALOG */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .menu-card:hover { transform: translateY(-10px); }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .menu-info h3 {
+            color: #5b3a29;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .category-tag {
+            font-size: 0.7rem;
+            color: #d2691e;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            background: #5b3a29;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover { background: #7a4e37; }
+
+        footer { text-align: center; padding: 40px; color: #888; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="" class="logo">🍩 Donuts Home Made</a>
+    <div class="nav-links">
+        <a href="index.html" class="btn-home"><i class="fas fa-home"></i> Beranda</a>
+        
+        <a href="pemesanan.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </a>
+    </div>
+</nav>
+
+<div class="filter-container">
+    <button class="filter-btn active" onclick="filterMenu('semua')">Semua</button>
+    <button class="filter-btn" onclick="filterMenu('cokelat')">Cokelat</button>
+    <button class="filter-btn" onclick="filterMenu('buah')">Buah</button>
+    <button class="filter-btn" onclick="filterMenu('premium')">Premium</button>
+</div>
+
+<div class="container">
+    <div class="menu-grid" id="menu-container">
+        
+        <div class="menu-card" data-category="buah">
+            <img src="strawberry pocky1.png" alt="Strawberry Pocky">
+            <div class="menu-info">
+                <span class="category-tag">Buah</span>
+                <h3>Strawberry Pocky</h3>
+                <p class="price">Rp 7.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Strawberry Pocky', 7000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="cokelat">
+            <img src="black forest1.png" alt="Black Forest">
+            <div class="menu-info">
+                <span class="category-tag">Cokelat</span>
+                <h3>Black Forest</h3>
+                <p class="price">Rp 8.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Black Forest', 8000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="premium">
+            <img src="cheese velvet.png" alt="Cheese Velvet">
+            <div class="menu-info">
+                <span class="category-tag">Premium</span>
+                <h3>Cheese Velvet</h3>
+                <p class="price">Rp 10.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Cheese Velvet', 10000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="cokelat">
+            <img src="deep chocolate1.png" alt="Deep Chocolate">
+            <div class="menu-info">
+                <span class="category-tag">Cokelat</span>
+                <h3>Deep Chocolate</h3>
+                <p class="price">Rp 8.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Deep Chocolate', 8000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="cokelat">
+            <img src="choco nuts1.png" alt="Choco Nuts">
+            <div class="menu-info">
+                <span class="category-tag">Cokelat</span>
+                <h3>Choco Nuts</h3>
+                <p class="price">Rp 9.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Choco Nuts', 9000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="buah">
+            <img src="sweet mango1.png" alt="Sweet Mango">
+            <div class="menu-info">
+                <span class="category-tag">Buah</span>
+                <h3>Sweet Mango</h3>
+                <p class="price">Rp 7.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Sweet Mango', 7000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="cokelat">
+            <img src="orioreo1.png" alt="Orioreo">
+            <div class="menu-info">
+                <span class="category-tag">Cokelat</span>
+                <h3>Orioreo</h3>
+                <p class="price">Rp 8.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Orioreo', 8000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="premium">
+            <img src="white almond1.png" alt="White Almond">
+            <div class="menu-info">
+                <span class="category-tag">Premium</span>
+                <h3>White Almond</h3>
+                <p class="price">Rp 9.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('White Almond', 9000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="premium">
+            <img src="cinnamon sugar1.png" alt="Cinnamon Sugar">
+            <div class="menu-info">
+                <span class="category-tag">Premium</span>
+                <h3>Cinnamon Sugar</h3>
+                <p class="price">Rp 10.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Cinnamon Sugar', 10000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="cokelat">
+            <img src="avocado chocolate1.png" alt="Avocado Chocolate">
+            <div class="menu-info">
+                <span class="category-tag">Cokelat</span>
+                <h3>Avocado Chocolate</h3>
+                <p class="price">Rp 9.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Avocado Chocolate', 9000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="premium">
+            <img src="tiramisu1.png" alt="Tiramisu">
+            <div class="menu-info">
+                <span class="category-tag">Premium</span>
+                <h3>Tiramisu</h3>
+                <p class="price">Rp 8.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Tiramisu', 8000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="premium">
+            <img src="matcha almond1.png" alt="Matcha Almond">
+            <div class="menu-info">
+                <span class="category-tag">Premium</span>
+                <h3>Matcha Almond</h3>
+                <p class="price">Rp 10.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Matcha Almond', 10000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="premium">
+            <img src="dulche d leche1.png" alt="Dulce De Leche">
+            <div class="menu-info">
+                <span class="category-tag">Premium</span>
+                <h3>Dulce De Leche</h3>
+                <p class="price">Rp 8.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Dulce De Leche', 8000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="premium">
+            <img src="matcha pocky.png" alt="Matcha Pocky">
+            <div class="menu-info">
+                <span class="category-tag">Premium</span>
+                <h3>Matcha Pocky</h3>
+                <p class="price">Rp 7.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Matcha Pocky', 7000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="cokelat">
+            <img src="pinky oreo1.png" alt="Pinky Oreo">
+            <div class="menu-info">
+                <span class="category-tag">Cokelat</span>
+                <h3>Pinky Oreo</h3>
+                <p class="price">Rp 8.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Pinky Oreo', 8000)">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="cokelat">
+            <img src="chococip vanilla1.png" alt="Chococip Vanilla">
+            <div class="menu-info">
+                <span class="category-tag">Cokelat</span>
+                <h3>Chococip Vanilla</h3>
+                <p class="price">Rp 8.000</p>
+                <button class="add-btn" onclick="tambahKeKeranjang('Chococip Vanilla', 8000)">+ Tambah</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>Donuts Home Made © 2026 | Manisnya Pas!</p>
+</footer>
+
+<script>
+    // FUNGSI FILTER MENU
+    function filterMenu(kategori) {
+        const cards = document.querySelectorAll('.menu-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        buttons.forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.innerText.toLowerCase() === kategori) btn.classList.add('active');
+        });
+
+        cards.forEach(card => {
+            if (kategori === 'semua' || card.getAttribute('data-category') === kategori) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // FUNGSI KERANJANG
+    let keranjang = JSON.parse(localStorage.getItem('dataKeranjang')) || [];
+    updateCount();
+
+    function tambahKeKeranjang(nama, harga) {
+        keranjang.push({ nama, harga });
+        localStorage.setItem('dataKeranjang', JSON.stringify(keranjang));
+        updateCount();
+        alert(nama + " ditambahkan ke keranjang!");
+    }
+
+    function updateCount() {
+        document.getElementById('cart-count').innerText = keranjang.length;
+    }
+</script>
+
+</body>
+</html>

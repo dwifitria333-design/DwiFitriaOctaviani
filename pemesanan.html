@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Donuts Home Made</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #fdf8f3; color: #333; padding-bottom: 50px; }
+
+        nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-weight: 800; color: #5b3a29; text-decoration: none; }
+
+        .container { max-width: 600px; margin: 30px auto; padding: 20px; }
+
+        /* LIST KERANJANG */
+        .cart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn-delete { color: #e74c3c; cursor: pointer; font-size: 1.1rem; }
+
+        .total-box {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #5b3a29;
+        }
+
+        /* FORM PEMESANAN */
+        .order-form {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .order-form h3 { color: #5b3a29; margin-bottom: 15px; text-align: center; }
+
+        .order-form input, .order-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .btn-wa {
+            width: 100%;
+            padding: 15px;
+            background: #5b3a29;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-wa:hover { background: #0a2213; transform: translateY(-2px); }
+
+        /* MEDIA SOSIAL */
+        .social-section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .social-section p {
+            color: #5b3a29;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .wa-icon { background: #5b3a29; }
+        .ig-icon { background: radial-gradient(circle at 30% 107%,  #5b3a29); }
+        .tk-icon { background:  #5b3a29; }
+
+        .social-icons a:hover { transform: scale(1.1); }
+
+        .empty-cart { text-align: center; padding: 40px; color: #888; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="" class="logo">🍩 Donuts Home Made</a>
+    <a href="katalog.html" style="text-decoration:none; color:#5b3a29; font-weight:600;">Kembali Belanja</a>
+</nav>
+
+<div class="container">
+    <div class="cart-card">
+        <h3>Pesanan Anda</h3>
+        <div id="cart-list"></div>
+        <div class="total-box">
+            Total: Rp <span id="total-price">0</span>
+        </div>
+    </div>
+
+    <div class="order-form">
+        <h3>Data Pengiriman</h3>
+        <input type="text" id="nama" placeholder="Nama Lengkap" required>
+        <input type="text" id="catatan" placeholder="Catatan (Contoh: Topping banyakin)">
+        <textarea id="alamat" rows="3" placeholder="Alamat Lengkap Pengiriman" required></textarea>
+        
+        <button onclick="kirimWA()" class="btn-wa">
+            <i class="fab fa-whatsapp"></i> Pesan Sekarang via WhatsApp
+        </button>
+    </div>
+
+    <div class="social-section">
+        <p>Ikuti kami juga di:</p>
+        <div class="social-icons">
+            <a href="https://wa.me/6289513903494" target="_blank" class="wa-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/sydwifitriaaa?igsh=ODF5MHkyNGVmNmlp" target="_blank" class="ig-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@akuufitriaaa" target="_blank" class="tk-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+</div>
+
+<script>
+    let keranjang = JSON.parse(localStorage.getItem('dataKeranjang')) || [];
+
+    function renderKeranjang() {
+        const listContainer = document.getElementById('cart-list');
+        const totalEl = document.getElementById('total-price');
+        
+        if (keranjang.length === 0) {
+            listContainer.innerHTML = '<div class="empty-cart">Keranjang masih kosong 🍩</div>';
+            totalEl.innerText = "0";
+            return;
+        }
+
+        listContainer.innerHTML = "";
+        let total = 0;
+
+        keranjang.forEach((item, index) => {
+            total += item.harga;
+            listContainer.innerHTML += `
+                <div class="cart-item">
+                    <span>${item.nama}</span>
+                    <span>Rp ${item.harga.toLocaleString()} 
+                        <i class="fas fa-trash-alt btn-delete" onclick="hapusItem(${index})"></i>
+                    </span>
+                </div>
+            `;
+        });
+
+        totalEl.innerText = total.toLocaleString();
+    }
+
+    function hapusItem(index) {
+        keranjang.splice(index, 1);
+        localStorage.setItem('dataKeranjang', JSON.stringify(keranjang));
+        renderKeranjang();
+    }
+
+    function kirimWA() {
+        const nama = document.getElementById('nama').value;
+        const catatan = document.getElementById('catatan').value;
+        const alamat = document.getElementById('alamat').value;
+        const total = document.getElementById('total-price').innerText;
+
+        if (!nama || !alamat) {
+            alert("Mohon lengkapi Nama dan Alamat!");
+            return;
+        }
+
+        if (keranjang.length === 0) {
+            alert("Pilih donat dulu di katalog!");
+            return;
+        }
+
+        // Susun daftar pesanan
+        let teksPesanan = "";
+        keranjang.forEach((item, i) => {
+            teksPesanan += `${i+1}. ${item.nama} (Rp ${item.harga.toLocaleString()})\n`;
+        });
+
+        const nomorWA = "6289513903494"; 
+        const pesan = `Halo Donuts Home Made!%0A%0A` +
+                      `*Pesanan Saya:*%0A${encodeURIComponent(teksPesanan)}%0A` +
+                      `*Total:* Rp ${total}%0A%0A` +
+                      `*Data Pengiriman:*%0A` +
+                      `Nama: ${encodeURIComponent(nama)}%0A` +
+                      `Catatan: ${encodeURIComponent(catatan || "-")}%0A` +
+                      `Alamat: ${encodeURIComponent(alamat)}`;
+
+        window.open(`https://wa.me/${nomorWA}?text=${pesan}`, '_blank');
+    }
+
+    renderKeranjang();
+</script>
+
+</body>
+</html>
